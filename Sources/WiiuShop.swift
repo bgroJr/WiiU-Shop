@@ -4,7 +4,8 @@ import ArgumentParser
 // usage: 
 // swift run wiiu-shop dl <destination> <title>
 // swift run wiiu-shop ex <destination>
-// Wii U Title IDs from - https://wiikeys.web.app
+
+// Wii U Title IDs found on - https://wiikeys.web.app
 
 @main
 struct WiiuShop: AsyncParsableCommand {
@@ -13,7 +14,7 @@ struct WiiuShop: AsyncParsableCommand {
     discussion: """
     dl: download title from eShop CDN
     ex: extract title from .app/.h3 content files
-    it: download and extract title with one combined task
+    gt: download and extract (get) title with one combined task
     tm: show the title meta data
     de: decrypt title key and file system tree
     tk: generate title ticket
@@ -23,7 +24,7 @@ struct WiiuShop: AsyncParsableCommand {
   ) 
 
   @Argument(
-    help: "Task to execute (two-letter name): dl, ex, it, tm, de, tk, cr, rm",
+    help: "Task to execute (two-letter name): dl, ex, gt, tm, de, tk, cr, rm",
     transform: Task.init(rawValue:)
   )
   var task: Task?
@@ -44,7 +45,7 @@ struct WiiuShop: AsyncParsableCommand {
     switch self.task {
     case .dl: try await Networking.fetchTitle(id: title, directory: destination)
     case .ex: try FileSystemTree.extractTitle(directory: destination)
-    case .it:
+    case .gt:
       try await Networking.fetchTitle(id: title, directory: destination)
       try FileSystemTree.extractTitle(directory: destination)
     case .tm: try TitleMetaData.view(directory: destination)
@@ -59,7 +60,7 @@ struct WiiuShop: AsyncParsableCommand {
   enum Task: String {
     case dl = "dl"
     case ex = "ex"
-    case it = "it"
+    case gt = "gt"
     case tm = "tm"
     case de = "de"
     case tk = "tk"
