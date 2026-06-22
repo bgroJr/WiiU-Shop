@@ -1,6 +1,6 @@
 # WiiU-Shop 
 
-Download and extract back-ups of your [Wii U](https://www.nintendo.com/en-gb/Wii-U/Wii-U-344102.html) eShop purchases directly from the eShop CDN. 
+Download and extract backups of your [Wii U](https://www.nintendo.com/en-gb/Wii-U/Wii-U-344102.html) eShop purchases directly from the eShop CDN. 
 
 ## Usage 
 
